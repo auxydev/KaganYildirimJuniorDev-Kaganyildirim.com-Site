@@ -1,0 +1,55 @@
+# ═══════════════════════════════════════════════════════════════
+#  Apache / LiteSpeed ayarları (Türkticaret cPanel hosting)
+#  Siteyi bozan bir şey olursa önce bu dosyayı geçici olarak
+#  ".htaccess.bak" diye yeniden adlandırıp tekrar dene.
+# ═══════════════════════════════════════════════════════════════
+
+Options -Indexes
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+AddType text/plain .txt
+
+# ── HTTP → HTTPS ve www → çıplak alan adı ──────────────────────
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+  # Gizli dosyaları (.git, .env vb.) dışarı kapat — .well-known hariç
+  RewriteRule "(^|/)\.(?!well-known/)" - [F]
+  # Repoya ait dokümantasyon dosyalarını sunma
+  RewriteRule ^(README|DESIGN)\.md$ - [F,NC]
+</IfModule>
+
+# ── Güvenlik başlıkları ────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=15552000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # İletişim formu servisini değiştirirsen connect-src'deki adresi de güncelle.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com https://formsubmit.co; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  Header unset X-Powered-By
+</IfModule>
+
+# ── Önbellek ───────────────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
+
+# ── Sıkıştırma ─────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript image/svg+xml application/xml
+</IfModule>

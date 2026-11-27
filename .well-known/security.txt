@@ -1,0 +1,6 @@
+# Bu sitede bir güvenlik açığı bulduysan lütfen bana bildir.
+# If you found a security issue on this site, please let me know.
+Contact: https://kaganyildirim.com/#contact
+Expires: 2027-11-27T00:00:00.000Z
+Preferred-Languages: tr, en
+Canonical: https://kaganyildirim.com/.well-known/security.txt
