@@ -865,7 +865,7 @@ const Terminal = (() => {
       run() {
         printLines([
           'Starting Nmap 7.94 ( https://nmap.org )',
-          'Nmap scan report for kaganyildirim.com',
+          'Nmap scan report for kaganyildirim.com.tr',
           'PORT      STATE     SERVICE',
           '22/tcp    open      about',
           '80/tcp    open      projects',

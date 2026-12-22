@@ -1,4 +1,15 @@
+# ───────────────────────────────────────────────
+#  Selam! Buraya recon/tarama yaparken geldiysen
+#  sen benim insanımsın :) Tanışalım, iletişime geç:
+#  https://kaganyildirim.com.tr/#contact
+#  Daha fazlası / more: /humans.txt
+#
+#  Hey! If you're running recon and reading this,
+#  you're my kind of person :) Let's connect:
+#  https://kaganyildirim.com.tr/#contact
+# ───────────────────────────────────────────────
+
 User-agent: *
 Allow: /
 
-Sitemap: https://kaganyildirim.com/sitemap.xml
+Sitemap: https://kaganyildirim.com.tr/sitemap.xml
