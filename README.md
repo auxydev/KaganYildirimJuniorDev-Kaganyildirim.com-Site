@@ -21,6 +21,7 @@ Ali Kağan Yıldırım'ın siber güvenlik & yazılım geliştirme portfolyosu. 
 | `theme-init.js` | Kayıtlı temayı sayfa çizilmeden önce uygular |
 | `DESIGN.md` | Görsel dil: renkler, tipografi, bileşen kuralları |
 | `.htaccess` | HTTPS yönlendirme, güvenlik başlıkları, önbellek, 404 |
+| `tur/` | Etkileşimli 3B tur (three.js). Metinler `tur/tur.js` başındaki `ST` listesinde; `vendor/` içindeki three.js 0.160.0 elle değiştirilmez |
 | `404.html`, `robots.txt`, `sitemap.xml`, `favicon.svg` | Yardımcı dosyalar |
 
 ## Yeni proje eklemek

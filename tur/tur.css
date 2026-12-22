@@ -1,0 +1,14 @@
+:root{color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#f3b999;color:#231942;font:16px/1.55 Archivo,"Segoe UI",Arial,sans-serif;overscroll-behavior:none}
+canvas{position:fixed;inset:0;display:block;touch-action:none;outline:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#f3b999;transition:opacity .9s;z-index:3;padding:24px}
+#load b{font-size:clamp(28px,6vw,48px);font-weight:900;font-stretch:125%;line-height:1.05}
+#load.off{opacity:0;pointer-events:none}
+/* Görünen her şey WebGL'de çizilir. Bu katman yalnızca tıklama, klavye ve ekran okuyucu içindir. */
+#hit button,#hit a{position:fixed;left:0;top:0;margin:0;padding:0;border:0;background:none;color:transparent;font-size:1px;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#hit :focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #231942}
+#text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.plain,.plain body{overflow:auto}
+.plain #text{position:static;width:auto;height:auto;clip-path:none;max-width:680px;margin:auto;padding:32px 20px}
+.plain #load,.plain canvas,.plain #hit{display:none}
